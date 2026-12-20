@@ -14,18 +14,20 @@
       "verification": "verified",
       "title": "sphincs-fors-wots-evm at 13,930 gas: address words that double as store slots, table-indexed WOTS keeps",
       "targets": "evm equivalence artifact sha256 e720ee4cf12aaf862b7689b127255a5069020ca5cca38a8c7a2cdc5904c00f41 proven equivalent the pinned reference f74fab92bb97e76883ba1108a1928dc94a85ecdd57a1063f09ebfc58f6 ratchet sphincs fors wots with exec_gas",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-861-3a109504483d-048512a98ff7.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/50652474326",
-      "updatedAt": "2026-12-20T17:03:19.655Z",
+      "updatedAt": "2026-12-20T17:03:23.293Z",
       "commentId": 7761721027,
       "mergeFailedAt": "2026-12-20T16:52:17.573Z",
       "githubAuthorId": 46539838,
       "prCreatedAt": "2026-12-16T03:58:36Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T17:03:23.293Z"
     },
     {
       "id": "pr-962-7a18e3240512-d2f4eddeb721",

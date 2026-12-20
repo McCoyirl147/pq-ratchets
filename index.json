@@ -14,18 +14,20 @@
       "verification": "verified",
       "title": "WHIR coset-8 fold with paired 15-by-16 digit products and four reductions",
       "targets": "evm equivalence artifact sha256 a1fe6f5c11f5b23b45ca21ecf73b65f161952cb1385f1111d127747eacc99aa proven equivalent the pinned reference f4bcac282d3e15c1923d9ebf4ff39a1c634d3b379bebbcfbfd06653b8b5da53 ratchet leanpcs gf128 mulfield coset8",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-879-662caa65fa29-7a8435b17c79.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/50659185851",
-      "updatedAt": "2026-12-20T18:05:27.722Z",
+      "updatedAt": "2026-12-20T18:05:31.415Z",
       "commentId": 7810355510,
       "mergeFailedAt": "2026-12-20T17:54:46.381Z",
       "githubAuthorId": 163109274,
       "prCreatedAt": "2026-12-16T12:18:15Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-20T18:05:31.415Z"
     },
     {
       "id": "pr-966-ce94cabfac7c-b6d18caa33da",

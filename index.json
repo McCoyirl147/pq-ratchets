@@ -11,17 +11,19 @@
       "policy": "dddf2fc8f0346e256d79a29c8807afebd81c82259c2753f197d3f5b5517bac49",
       "protocolCommit": "19787f3c1af2b281d9c8ca262c1372dcdf1781c6",
       "title": "Submission PR #990",
-      "status": "verifying",
+      "status": "invalid",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-990-7c0c509e17cc-f275853a08f7.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/50815598653",
-      "updatedAt": "2026-12-21T15:54:00.247Z",
+      "updatedAt": "2026-12-21T15:54:07.675Z",
       "commentId": 7917911635,
       "githubAuthorId": 32936676,
       "prCreatedAt": "2026-12-21T15:38:05Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-21T15:54:07.675Z"
     },
     {
       "id": "pr-988-a3c3bcc24355-e2ad14e1e597",

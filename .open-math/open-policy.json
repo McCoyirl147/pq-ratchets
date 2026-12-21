@@ -269,6 +269,16 @@
       "hard_bound": 25000,
       "checker": "evm-equivalence-v1",
       "reference_hash": "b5d53aee291ec5ab74603084342561dc9eb7d97187198f6f46c3b56aca7baece"
+    },
+    {
+      "id": "quorum-precomputed-quotient-evm",
+      "metric": "exec_gas",
+      "direction": "minimize",
+      "baseline_value": 4148,
+      "min_step_delta": 40,
+      "hard_bound": 400,
+      "checker": "evm-equivalence-v1",
+      "reference_hash": "aed92bcea0ca53ddf3a42ebd9e0620d93ad881058afe23381b316c89c428f2b1"
     }
   ]
 }

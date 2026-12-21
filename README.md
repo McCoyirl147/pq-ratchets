@@ -68,6 +68,7 @@ Pinned to the active `main` branch of **leanEthereum/leanPCS**, **leanEthereum/l
 | `leanpcs-gf128-mulfield-coset8-evm` | [leanEthereum/leanPCS@38432076](https://github.com/leanEthereum/leanPCS/blob/38432076ad4b8154f427f4e0eb851e8f799d8dc3/eip-draft-mulfield.md) `eip-draft-mulfield.md` · `mulfield + foldCoset8 (GF(2^128) k=3 WHIR coset fold)` (MIT) | `foldCoset8(uint256[8],uint256[3],uint256)` · selector `0xebfa1a74` | `exec_gas` | 161,193 | 1,600 | 3,000 | 2,048 B | [Reference.sol](baselines/leanpcs-gf128-mulfield-coset8-evm/Reference.sol) |
 | `leanpcs-privacy-piop-sumcheck-evm` | [leanEthereum/leanPCS@38432076](https://github.com/leanEthereum/leanPCS/blob/38432076ad4b8154f427f4e0eb851e8f799d8dc3/eip-draft_leanPCS.md) `eip-draft_leanPCS.md` · `verifyPrivacyPiop (6-round GF(2^128) sumcheck PIOP + Fiat-Shamir + PCS_claim)` (MIT) | `verifyPrivacyPiop(bytes32,bytes32,bytes32,uint256,uint256[18],uint256)` · selector `0x791cd9d1` | `exec_gas` | 276,027 | 2,750 | 3,500 | 2,048 B | [Reference.sol](baselines/leanpcs-privacy-piop-sumcheck-evm/Reference.sol) |
 | `leansphincs-144bit-wotsc-leaf-evm` | [leanEthereum/leanVM@b813e679](https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean) `formal/Statement/LeanSphincs.lean` · `Verification.otsLeaf (144-bit / 18-byte node WOTS+C chains + T_l leaf + ADRS)` (MIT) | `verifyWotsC144(bytes32,uint256,bytes32,uint256,bytes32[16])` · selector `0x1b2cacbb` | `exec_gas` | 75,701 | 760 | 2,500 | 2,048 B | [Reference.sol](baselines/leansphincs-144bit-wotsc-leaf-evm/Reference.sol) |
+| `quorum-precomputed-quotient-evm` | [glaux-eth/pq-stark-prover@6c03b1df](https://github.com/glaux-eth/pq-stark-prover/blob/6c03b1df0789f31151723ff8309159eeb2ab0f08/quorum/contracts/src/generated/QuorumPrecomputed.sol) `quorum/contracts/src/generated/QuorumPrecomputed.sol` · `QuorumPrecomputed.quotient` (MIT) | `quotient(uint256[7],uint256)` · selector `0xa8a42b73` | `exec_gas` | 4,148 | 40 | 400 | 2,048 B | [Reference.sol](baselines/quorum-precomputed-quotient-evm/Reference.sol) |
 
 ### Epoch 2 — Upstream-Pinned Production Targets (`require_source: true`)
 
@@ -208,6 +209,17 @@ Upstream **leanEthereum/leanVM** (`main`, `formal/Statement/LeanSphincs.lean`, H
 - Artifact: `{"format": "evm-equivalence-v1", "target": "leansphincs-144bit-wotsc-leaf-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `verifyWotsC144(bytes32,uint256,bytes32,uint256,bytes32[16])` (selector `0x1b2cacbb`), `prague` semantics. Reference: [`baselines/leansphincs-144bit-wotsc-leaf-evm/Reference.sol`](baselines/leansphincs-144bit-wotsc-leaf-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 200 --metadata-hash none --no-cbor-metadata`.
 - **`max_codesize`: 2,048 bytes** of runtime code (reference: 1,163 bytes). Larger candidates are rejected before any proof, so unrolling the reference does not pay.
 
+### `quorum-precomputed-quotient-evm` — QuorumPrecomputed Goldilocks F_p^3 6-step Horner quotient evaluation (glaux-eth/pq-stark-prover) · Epoch 3
+
+Upstream **glaux-eth/pq-stark-prover** (`main`, `quorum/contracts/src/generated/QuorumPrecomputed.sol:132-154`) standalone `QuorumPrecomputed.quotient` kernel evaluating `Q(zn) = (Σ_{i=0..6} q[i] · zn^i) · (zn − 1)` over the Goldilocks cubic extension `F_p^3 = F_p[w]/(w^3 − 2)`, `P = 2^64 − 2^32 + 1`. Each `uint256` packs three canonical 64-bit lanes `(a << 128) | (b << 64) | c` with `a, b, c < P` and top 64 bits zero (any non-canonical lane or nonzero top 64 bits reverts). Capped at `max_codesize = 2,048` bytes with `SPDX-License-Identifier: MIT` enforced.
+
+- **Upstream:** [glaux-eth/pq-stark-prover@6c03b1df](https://github.com/glaux-eth/pq-stark-prover/blob/6c03b1df0789f31151723ff8309159eeb2ab0f08/quorum/contracts/src/generated/QuorumPrecomputed.sol) `quorum/contracts/src/generated/QuorumPrecomputed.sol` · `QuorumPrecomputed.quotient` (MIT). Full production size; `require_source: true`; `enforce_spdx: true` (`SPDX-License-Identifier: MIT` required in `artifact.source`).
+- **Artifact (Epoch 3):** `{"format": "evm-equivalence-v1", "target": "quorum-precomputed-quotient-evm", "bytecode": "0x…", "source": "<single-file Solidity or Yul>", "compiler": {"language": "Solidity" | "Yul", "optimize": true, "optimize_runs": N, "via_ir": bool, "contract"?: "Name"}}`. The checker rebuilds `source` with solc 0.8.37+commit.f401782d (`--evm-version prague`, no metadata) and requires the exact `bytecode`. `pnp ratchet-init` starts from the upstream source and its settings (reference: `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 200 --metadata-hash none --no-cbor-metadata`).
+- Live frontier starts at the baseline **4,148 exec_gas**; a rung must reach `<= best − 40` and stay `>= 400`.
+- `reference_hash`: `aed92bcea0ca53ddf3a42ebd9e0620d93ad881058afe23381b316c89c428f2b1`
+- Artifact: `{"format": "evm-equivalence-v1", "target": "quorum-precomputed-quotient-evm", "bytecode": "0x…", "source": "…"}` — runtime code answering `quotient(uint256[7],uint256)` (selector `0xa8a42b73`), `prague` semantics. Reference: [`baselines/quorum-precomputed-quotient-evm/Reference.sol`](baselines/quorum-precomputed-quotient-evm/Reference.sol) compiled with `solc 0.8.37+commit.f401782d --evm-version prague --optimize --optimize-runs 200 --metadata-hash none --no-cbor-metadata`.
+- **`max_codesize`: 2,048 bytes** of runtime code (reference: 512 bytes). Larger candidates are rejected before any proof, so unrolling the reference does not pay.
+
 ### `mldsa-nttfw256-packed-evm` — ZKNox ML-DSA-44 forward NTT, n = 256, packed 4 × 64-bit lanes (upstream ETHDILITHIUM) · Epoch 2
 
 Upstream **ZKNoxHQ/ETHDILITHIUM** (`exp/packed-verifier`) forward NTT exactly as its ML-DSA-44 verifier runs it: full n = 256, q = 8,380,417, 64 words of four 64-bit lanes (coefficient 4w + j in lane j of word w), three fused radix-8 passes with lane-local Montgomery reduction (R = 2^32) and an in-word `mulmod` pass. Inputs must be canonical lanes (< q, no stray bits) or the call reverts; the output is upstream's lazy packed result, which a rung must reproduce bit for bit. Upstream publishes 48,152 gas for this transform inside its verifier; the verifier runs it five times per signature.
@@ -326,7 +338,7 @@ A 3-round slice of the raw FIPS-202 Keccak-f[1600] permutation, the SHAKE128/SHA
 
 ## Policy
 
-`.open-math/open-policy.json`: `version: 8`, `checker: "equivalence-ratchet-v1"`, 21 ratchets, SHA-256 `8f4edd4e8703549f8a25c23c5c75227e9e5bfccd456765f7288f408e7987a078`.
+`.open-math/open-policy.json`: `version: 8`, `checker: "equivalence-ratchet-v1"`, 22 ratchets, SHA-256 `dddf2fc8f0346e256d79a29c8807afebd81c82259c2753f197d3f5b5517bac49`.
 
 ## License
 

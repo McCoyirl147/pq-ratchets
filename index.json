@@ -13,17 +13,19 @@
       "evidenceKind": "research-note",
       "verification": "not-formal",
       "title": "Exploratory notes on sphincs-fors-wots-evm gas reduction",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-986-dc8baa2afdca-542d1cbfc808.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/50815598653",
-      "updatedAt": "2026-12-21T15:25:43.774Z",
+      "updatedAt": "2026-12-21T15:25:47.535Z",
       "commentId": 7916912982,
       "githubAuthorId": 186608725,
       "prCreatedAt": "2026-12-21T15:16:51Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-21T15:25:47.535Z"
     },
     {
       "id": "pr-984-914fe3031a14-4a20a788c0a2",

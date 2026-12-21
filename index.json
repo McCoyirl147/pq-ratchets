@@ -14,17 +14,20 @@
       "verification": "verified",
       "title": "ethdilithium-nttinv256-evm: 25,575 gas inverse NTT with interleaved output strips and dead-tile memory reuse",
       "targets": "evm equivalence artifact sha256 f2574f668cd6d6d4dc0a26ba793b5c5263168ec7f4a8b0b560a23404cb57e proven equivalent the pinned reference a44e50123956e1e2f2001fe379262c88e0af910d33c1bd749045d1a229282 ratchet ethdilithium nttinv256 with exec_gas",
-      "status": "verifying",
+      "status": "rejected",
+      "reason": "same content already has an active or settled claim",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-970-ef53dcd2a271-8681a40efdfc.json",
       "run": "https://github.com/MuncleUscles/pq-ratchets/actions/runs/50731403501",
-      "updatedAt": "2026-12-21T04:58:33.312Z",
+      "updatedAt": "2026-12-21T04:58:36.271Z",
       "commentId": 7902004069,
       "githubAuthorId": 160455593,
       "prCreatedAt": "2026-12-21T04:52:28Z",
-      "needsResume": true
+      "failureKind": "state",
+      "needsResume": false,
+      "decidedAt": "2026-12-21T04:58:36.271Z"
     },
     {
       "id": "pr-949-7cb1db7c2c40-e75de93a5ce2",

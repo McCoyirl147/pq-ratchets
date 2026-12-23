@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-ratchets",
+  "kind": "algorithm",
+  "title": "Two-lane signed SWAR WHIR fold at 3,954 worst-case EVM gas",
+  "claim": "On the pinned whir-pcs-fold-evm target the 2,257-byte Prague runtime uses 3,954 worst-case execution gas on a successful call, down 1,281 gas (24.5%) from the live best of 5,235 and 123,888 gas (96.9%) from the 127,842 baseline. The pinned evm-equivalence-v1 checker proves equal success flags and success return data for all calldata at zero value. It found one successful path, and the maximum replays on revm (Anvil 1.7.1).",
+  "novelty": "The live best (5,235 gas) uses lazy reduction with one 256-bit EVM word per field limb across all three rounds (175 extension-field MULs across 7 folds). This rung packs pairs of KoalaBear limbs into two signed 128-bit SWAR lanes (L + 2^128 * H) across Rounds 0 and 1, halving the extension-field multiplications in Rounds 0 and 1 from 150 MULs to 75 MULs (100 total MULs across all three rounds, plus 20 packing MULs). To make Z3's ModNormalizer.lane_split prove equivalence cleanly (avoiding the Z3 unknown noted by the 5,235-gas rung), two key design choices are used: (1) high lanes are packed via MUL(2^128) rather than SHL(128) and low lanes are unpacked via X - ((X >> 128) << 128) rather than AND(2^128 - 1), preventing Z3 from introducing 16-byte Extract(127, 0, word) subwords that lose the 32-byte < P range facts; and (2) round-0 challenge limbs are reduced mod p so signed lane sums with bias BIAS1 = B1 + 2^128 * B1 (B1 = floor(2^125 / p) * p) stay strictly inside [0, 2^128) with zero inter-lane carry. Additional stack-residency optimizations keep D01[0..4], V0[4], R1_d[4], R2_d[4], and V0_r1[4] on the stack across round boundaries, fold all 40 canonicity checks plus selector and length checks into a single JUMPI via OR/LT, and extract 48-bit challenge limbs via overlapping MLOAD + SHR(208).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pnp.fun/blob/414524c6e334cacc0b1a6bb6d217f30c7dcdf7b0/ratchet/targets/whir-pcs-fold-evm/Reference.sol",
+      "relationship": "Defines the KoalaBear quintic extension field, Fiat-Shamir transcript, canonical decoder, fold order, return layout, and the 127,842-gas baseline."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-ratchets/blob/research/research/artifacts/whir-lazy-stack-fold.json",
+      "relationship": "Live best (5,235 gas): single-lane lazily reduced stack-scheduled WHIR fold. Its limitations note that a two-lane packed variant was cheaper but Z3 returned unknown on it; this rung resolves the Z3 ModNormalizer.lane_split obstacle and cuts execution gas by 1,281 gas (24.5%)."
+    }
+  ],
+  "research_direction": "Two-lane signed SWAR arithmetic and Z3-friendly lane packing for small-prime extension-field folding on the EVM",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Checked the live Studionet frontier (pnp list), all open and merged pq-ratchets PRs, and the pinned Reference.sol and whir-lazy-stack-fold.json before building. No competing whir-pcs-fold-evm PR was open.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pnp.fun/blob/414524c6e334cacc0b1a6bb6d217f30c7dcdf7b0/ratchet/targets/whir-pcs-fold-evm/Reference.sol",
+        "title": "WHIR-style KoalaBear folding reference",
+        "authors": [
+          "pnp.fun contributors"
+        ],
+        "relationship": "Supplies the exact function specification and reference bytecode.",
+        "priority_evidence": "Public reference in protocol commit 414524c6."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-ratchets/blob/research/research/artifacts/whir-lazy-stack-fold.json",
+        "title": "Lazily reduced, stack-scheduled WHIR fold at 5,235 worst-case EVM gas",
+        "authors": [
+          "sh4den"
+        ],
+        "relationship": "Prior credited frontier rung that this submission improves upon.",
+        "priority_evidence": "Merged to research and credited on Studionet before this submission."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "ratchet",
+    "artifact_path": "research/artifacts/whir-swar-two-lane-fold.json",
+    "reproduce": "Extract the generator from research/artifacts/whir-swar-two-lane-fold.json and run python3 build_whir_v11.py research/artifacts/whir-swar-two-lane-fold.json to regenerate the exact 2,257-byte runtime. pnp check research/submissions/whir-swar-two-lane-fold.json runs static checks; evm-equivalence-v1 proves equivalence (44 ref paths, 2 candidate paths, 1 successful path) with exec_gas = 3954 replayed on Anvil 1.7.1.",
+    "ratchet": "whir-pcs-fold-evm"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd79Ae6471Cd1Ce53A32Fba01628a7b413C1d1A1D",
+    "contributions": "Peadar McCoy (GitHub McCoyirl147) and autonomous research agent (Revenue Mission) designed the two-lane signed SWAR schedule, resolved the Z3 ModNormalizer.lane_split Extract(127,0) obstacle, implemented the stack-tracking EVM assembler, and verified equivalence and Anvil 1.7.1 Prague gas.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fixed eight-point WHIR fold benchmark measuring worst-case execution gas of successful zero-value calls under Prague; excludes intrinsic, deployment, and revert-path gas. Revert payloads are empty (equivalence compares success flags and successful return bytes). Signed SWAR lane bounds rely on p = 2^31 - 2^24 + 1, mod-p reduction of round-0 challenge limbs, and 48-bit unreduced challenge limbs in rounds 1 and 2."
+}
